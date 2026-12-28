@@ -1186,6 +1186,75 @@ window.CATALOG = {
    "cat": "papelaria",
    "sub": "Mochilas, estojos & lancheiras",
    "img": "img-data/kit-escolar-completo.b64"
+  },
+  {
+   "id": "mochila-antifurto-ml",
+   "name": "Mochila Executiva Antifurto USB Cabo de Aço para Viagem",
+   "title": "Mochila Executiva Antifurto c/ USB",
+   "brand": "Mercado Livre",
+   "emoji": "🎒",
+   "benefit": "Cadeado com senha, porta USB pra carregar o celular e bolso oculto antifurto: notebook e documentos protegidos no ônibus, na faculdade e na viagem.",
+   "proof": null,
+   "price": "R$ 119,63 (referência ML)",
+   "badge": null,
+   "links": [
+    {
+     "plat": "Mercado Livre",
+     "url": "https://meli.la/1iKATEq"
+    }
+   ],
+   "urlPublica": "https://www.mercadolivre.com.br/mochila-executiva-antifurto-usb-cabo-de-aco-para-viagem/up/MLBU6068789253",
+   "tags": "mochila executiva antifurto usb cabo de aco notebook viagem trabalho faculdade escola volta as aulas",
+   "num": 41,
+   "cat": "papelaria",
+   "sub": "Mochilas, estojos & lancheiras",
+   "img": "img-data/ml-mochila-antifurto.b64"
+  },
+  {
+   "id": "caderno-inteligente-a5-ml",
+   "name": "Caderno Inteligente Original A5 — Coleções Variadas",
+   "title": "Caderno Inteligente Original A5",
+   "brand": "Caderno Inteligente (Mercado Livre)",
+   "emoji": "📓",
+   "benefit": "O original de discos: tira, põe e reposiciona as folhas quando quiser — um caderno só pra todas as matérias, por anos.",
+   "proof": null,
+   "price": "R$ 159,90 (referência ML)",
+   "badge": null,
+   "links": [
+    {
+     "plat": "Mercado Livre",
+     "url": "https://meli.la/19S8ty2"
+    }
+   ],
+   "urlPublica": "https://www.mercadolivre.com.br/caderno-inteligente-ci-original-a5-colecoes-variadas/up/MLBU3839827819",
+   "tags": "caderno inteligente original a5 discos folhas reposicionaveis planner estudo escola faculdade volta as aulas papelaria",
+   "num": 42,
+   "cat": "papelaria",
+   "sub": "Estudo & planners",
+   "img": "img-data/ml-caderno-inteligente.b64"
+  },
+  {
+   "id": "caderno-discos-a5-ml",
+   "name": "Caderno Inteligente de Discos A5 Capa Dura 80 Folhas",
+   "title": "Caderno de Discos A5 Capa Dura",
+   "brand": "Mercado Livre",
+   "emoji": "📒",
+   "benefit": "Discos reposicionáveis e capa dura tipo couro com elástico: reorganiza as 80 folhas pautadas do seu jeito, sem rasgar nada.",
+   "proof": null,
+   "price": "R$ 35,90 (referência ML)",
+   "badge": null,
+   "links": [
+    {
+     "plat": "Mercado Livre",
+     "url": "https://meli.la/2bmQEje"
+    }
+   ],
+   "urlPublica": "https://www.mercadolivre.com.br/caderno-inteligente-de-discos-a5-capa-dura-pautado-80-folhas/up/MLBU3832895591",
+   "tags": "caderno inteligente discos a5 capa dura 80 folhas pautado planner estudo escola volta as aulas papelaria",
+   "num": 43,
+   "cat": "papelaria",
+   "sub": "Estudo & planners",
+   "img": "img-data/ml-caderno-discos.b64"
   }
  ]
 };
