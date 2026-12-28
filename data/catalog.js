@@ -1255,6 +1255,75 @@ window.CATALOG = {
    "cat": "papelaria",
    "sub": "Estudo & planners",
    "img": "img-data/ml-caderno-discos.b64"
+  },
+  {
+   "id": "mochila-escolar-shopee",
+   "name": "Mochila Escolar Feminina Impermeável Grande Notebook",
+   "title": "Mochila Escolar Impermeável p/ Notebook",
+   "brand": "Shopee",
+   "emoji": "🎒",
+   "benefit": "Mochila grande e impermeável com espaço pra notebook: escola, faculdade e viagem com tudo protegido da chuva e organizado.",
+   "proof": "★ 4,8 na Shopee · 10 mil+ vendidos",
+   "price": "R$ 40,80",
+   "badge": null,
+   "links": [
+    {
+     "plat": "Shopee",
+     "url": "https://s.shopee.com.br/115cwCpDwj"
+    }
+   ],
+   "urlPublica": null,
+   "tags": "mochila escolar feminina impermeavel grande notebook faculdade viagem volta as aulas papelaria",
+   "num": 44,
+   "cat": "papelaria",
+   "sub": "Mochilas, estojos & lancheiras",
+   "img": "img-data/mochila-escolar-shopee.b64"
+  },
+  {
+   "id": "caderno-inteligente-shopee",
+   "name": "Caderno Inteligente A5/B5 80 Folhas Capa Dura Reposicionável",
+   "title": "Caderno Inteligente A5/B5 Reposicionável",
+   "brand": "Shopee",
+   "emoji": "📓",
+   "benefit": "Discos reposicionáveis e capa dura em dois tamanhos (A5 ou B5): tira, põe e reorganiza as 80 folhas do seu jeito, sem rasgar nada.",
+   "proof": "★ 4,9 na Shopee · 7 mil+ vendidos",
+   "price": "R$ 22,99",
+   "badge": null,
+   "links": [
+    {
+     "plat": "Shopee",
+     "url": "https://s.shopee.com.br/7VJ6gFEm4A"
+    }
+   ],
+   "urlPublica": null,
+   "tags": "caderno inteligente a5 b5 discos 80 folhas capa dura reposicionavel planner estudo escola volta as aulas papelaria",
+   "num": 45,
+   "cat": "papelaria",
+   "sub": "Estudo & planners",
+   "img": "img-data/caderno-inteligente-shopee.b64"
+  },
+  {
+   "id": "mochila-stitch-rodinhas",
+   "name": "Mochila Infantil Stitch com Rodinhas + Lancheira e Estojo",
+   "title": "Kit Mochila Stitch c/ Rodinhas",
+   "brand": "Shopee",
+   "emoji": "🎒",
+   "benefit": "Kit completo do Stitch & Angel: mochila de carrinho com rodinhas, lancheira e estojo combinando — a volta às aulas resolvida num pedido só.",
+   "proof": "★ 4,9 na Shopee · 1 mil+ vendidos",
+   "price": "R$ 62,99",
+   "badge": null,
+   "links": [
+    {
+     "plat": "Shopee",
+     "url": "https://s.shopee.com.br/8poUGj4u45"
+    }
+   ],
+   "urlPublica": null,
+   "tags": "mochila infantil stitch angel rodinhas carrinho lancheira estojo kit escolar menina volta as aulas papelaria",
+   "num": 46,
+   "cat": "papelaria",
+   "sub": "Mochilas, estojos & lancheiras",
+   "img": "img-data/mochila-stitch-rodinhas.b64"
   }
  ]
 };
