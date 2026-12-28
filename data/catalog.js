@@ -1117,6 +1117,75 @@ window.CATALOG = {
    "cat": "tech",
    "sub": "Áudio",
    "img": "img-data/g-speaker.b64"
+  },
+  {
+   "id": "estojo-box-shopee",
+   "name": "Estojo Escolar Box Grande 2 Compartimentos",
+   "title": "Estojo Box Grande c/ 2 Compartimentos",
+   "brand": "Shopee",
+   "emoji": "✏️",
+   "benefit": "Estojo box espaçoso com 2 compartimentos e elásticos pra organizar canetas, lápis e marca-textos — tudo no lugar na volta às aulas.",
+   "proof": null,
+   "price": "R$ 34,99",
+   "badge": null,
+   "links": [
+    {
+     "plat": "Shopee",
+     "url": "https://s.shopee.com.br/W9MFwNyYy"
+    }
+   ],
+   "urlPublica": null,
+   "tags": "estojo escolar box grande 2 compartimentos lapis canetas marca texto volta as aulas papelaria",
+   "num": 38,
+   "cat": "papelaria",
+   "sub": "Mochilas, estojos & lancheiras",
+   "img": "img-data/estojo-box.b64"
+  },
+  {
+   "id": "canetas-pastel-shopee",
+   "name": "Kit 7 Canetas Gel + Marca-Texto Pastel",
+   "title": "Kit Canetas Gel + Marca-Texto Pastel",
+   "brand": "Shopee",
+   "emoji": "🖊️",
+   "benefit": "Kit com 7 canetas gel e marca-textos em tons pastel pra deixar caderno, planner e estudos bonitos e organizados.",
+   "proof": null,
+   "price": "R$ 39,90",
+   "badge": null,
+   "links": [
+    {
+     "plat": "Shopee",
+     "url": "https://s.shopee.com.br/3LTXdC3FMk"
+    }
+   ],
+   "urlPublica": null,
+   "tags": "kit canetas gel marca-texto pastel papelaria escrita caderno planner volta as aulas",
+   "num": 39,
+   "cat": "papelaria",
+   "sub": "Papelaria & escrita",
+   "img": "img-data/canetas-pastel.b64"
+  },
+  {
+   "id": "kit-escolar-completo-shopee",
+   "name": "Kit Material Escolar Completo Volta às Aulas",
+   "title": "Kit Material Escolar Completo",
+   "brand": "Shopee",
+   "emoji": "🎒",
+   "benefit": "O kit completo da volta às aulas num pedido só: lápis, canetas, marca-textos, lápis de cor, tesoura, colas e corretivo.",
+   "proof": null,
+   "price": "R$ 79,70",
+   "badge": null,
+   "links": [
+    {
+     "plat": "Shopee",
+     "url": "https://s.shopee.com.br/8KsDaPeWXd"
+    }
+   ],
+   "urlPublica": null,
+   "tags": "kit material escolar completo volta as aulas lapis canetas cola tesoura corretivo papelaria",
+   "num": 40,
+   "cat": "papelaria",
+   "sub": "Mochilas, estojos & lancheiras",
+   "img": "img-data/kit-escolar-completo.b64"
   }
  ]
 };
