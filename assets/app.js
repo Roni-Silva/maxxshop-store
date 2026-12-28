@@ -12,7 +12,7 @@
   "use strict";
   var C = window.CATALOG;
   var PRODUCTS = C.products || [];
-  var PUBLISHED = PRODUCTS.filter(function (p) { return p.links && p.links.length > 0 && p.img; });
+  var PUBLISHED = PRODUCTS.filter(function (p) { return p.links && p.links.length > 0 && p.img && p.tags && String(p.tags).trim(); });
   var BATCH = 12;        // produtos por lote na busca/filtro
   var SECTION_CAP = 8;   // produtos por seção de categoria na home
 
