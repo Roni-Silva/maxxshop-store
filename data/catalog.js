@@ -738,24 +738,6 @@ window.CATALOG = {
    "img": "img-data/kit-porta-temperos-vidro.b64"
   },
   {
-   "id": "divisoria-gaveta",
-   "name": "Divisória Organizadora de Gaveta em MDF Ajustável Kit 7 Peças",
-   "title": "Divisórias de Gaveta Ajustáveis",
-   "brand": "IM DECOR (Mercado Livre)",
-   "emoji": "🗄️",
-   "benefit": "Sete peças de MDF que se encaixam e criam compartimentos sob medida — gaveta de talher, roupa íntima ou escritório em ordem.",
-   "proof": null,
-   "price": "R$ 47,90 (referência ML)",
-   "badge": null,
-   "links": [],
-   "urlPublica": "https://produto.mercadolivre.com.br/MLB-7190453292",
-   "tags": "divisoria gaveta organizador ajustavel mdf talheres roupa intima",
-   "cat": "organizacao",
-   "sub": "Gavetas & armários",
-   "num": null,
-   "img": null
-  },
-  {
    "id": "prateleira-box",
    "name": "Prateleira para Box de Banheiro Adesiva 26x10cm THD",
    "title": "Prateleira de Box sem Furar",
@@ -800,24 +782,6 @@ window.CATALOG = {
    "cat": "casa-conforto",
    "sub": "Banheiro",
    "img": "img-data/ml-escova-sanitaria.b64"
-  },
-  {
-   "id": "tapete-banheiro",
-   "name": "Tapete de Banheiro Absorvente Secagem Rápida Antiderrapante",
-   "title": "Tapete de Banheiro Absorvente",
-   "brand": "Mercado Livre",
-   "emoji": "🛁",
-   "benefit": "Pisa e seca: absorve a água do pé na saída do banho, seca rápido e não escorrega.",
-   "proof": null,
-   "price": "R$ 50,84 (referência ML)",
-   "badge": null,
-   "links": [],
-   "urlPublica": "https://www.mercadolivre.com.br/router/pv/fb/i/MLB5419301379?fallback_url=https%3A%2F%2Fwww.mercadolivre.com.br%2Fhome%2Frecommendations%2Fpom%3FforceInApp%3Dtrue%26item_id%3DMLB5419301379%26category_id%3DMLB186136%26user_product_id%3DMLBU5595791640&user_product_id=MLBU5595791640",
-   "tags": "tapete banheiro absorvente antiderrapante secagem rapida box",
-   "cat": "casa-conforto",
-   "sub": "Banheiro",
-   "num": null,
-   "img": null
   },
   {
    "id": "kit-organizador-banheiro",
