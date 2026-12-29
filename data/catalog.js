@@ -1288,6 +1288,52 @@ window.CATALOG = {
    "cat": "papelaria",
    "sub": "Mochilas, estojos & lancheiras",
    "img": "img-data/mochila-stitch-rodinhas.b64"
+  },
+  {
+   "id": "colher-sorvete-inox-ml",
+   "name": "Colher Concha Pegador de Sorvete Inox com Ejetor Profissional",
+   "title": "Colher de Sorvete Inox c/ Ejetor",
+   "brand": "Mercado Livre",
+   "emoji": "🍦",
+   "benefit": "Concha de inox com ejetor: a bola de sorvete sai redondinha e inteira, sem brigar com a colher — porção de sorveteria em casa.",
+   "proof": "★ 4,8 no Mercado Livre · 1 mil+ vendidos",
+   "price": "R$ 31,64 (referência ML)",
+   "badge": null,
+   "links": [
+    {
+     "plat": "Mercado Livre",
+     "url": "https://meli.la/1nT69id"
+    }
+   ],
+   "urlPublica": "https://produto.mercadolivre.com.br/MLB-3755755881",
+   "tags": "colher sorvete concha pegador bola ejetor inox sobremesa sorveteria cozinha",
+   "num": 47,
+   "cat": "cozinha",
+   "sub": "Preparo & utensílios",
+   "img": "img-data/ml-colher-sorvete.b64"
+  },
+  {
+   "id": "tacas-diamond-ml",
+   "name": "Jogo 6 Taças de Vidro para Sorvete e Sobremesa Diamond 310ml",
+   "title": "Jogo 6 Taças Diamond 310ml",
+   "brand": "Mercado Livre",
+   "emoji": "🍨",
+   "benefit": "Seis taças de vidro lapidado estilo diamante, de 310ml: o sorvete e a sobremesa ganham cara de confeitaria na hora de servir.",
+   "proof": "★ 4,9 no Mercado Livre · 1 mil+ vendidos",
+   "price": "R$ 68,90 (referência ML)",
+   "badge": null,
+   "links": [
+    {
+     "plat": "Mercado Livre",
+     "url": "https://meli.la/1Md4K2z"
+    }
+   ],
+   "urlPublica": "https://produto.mercadolivre.com.br/MLB-4148127924",
+   "tags": "tacas vidro sorvete sobremesa diamond 310ml jogo 6 mesa posta cozinha",
+   "num": 48,
+   "cat": "cozinha",
+   "sub": "Mesa posta",
+   "img": "img-data/ml-tacas-diamond.b64"
   }
  ]
 };
