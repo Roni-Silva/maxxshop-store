@@ -1334,6 +1334,29 @@ window.CATALOG = {
    "cat": "cozinha",
    "sub": "Mesa posta",
    "img": "img-data/ml-tacas-diamond.b64"
+  },
+  {
+   "id": "forma-pudim-silicone-ml",
+   "name": "Forma Redonda de Silicone com Furo no Meio Pudim 25cm Mimo Style",
+   "title": "Forma de Pudim Silicone 25cm",
+   "brand": "Mimo Style",
+   "emoji": "🍮",
+   "benefit": "Silicone flexível com furo central, 25cm: o pudim, o manjar e a sobremesa gelada desenformam inteiros, sem grudar e sem quebrar — é só virar e apertar de leve.",
+   "proof": null,
+   "price": "R$ 25,90 (referência ML)",
+   "badge": null,
+   "links": [
+    {
+     "plat": "Mercado Livre",
+     "url": "https://meli.la/1CfnXco"
+    }
+   ],
+   "urlPublica": "https://www.mercadolivre.com.br/p/MLB68751631",
+   "tags": "forma pudim silicone furo meio redonda 25cm mimo style manjar sobremesa gelada desenforma cozinha",
+   "num": 49,
+   "cat": "cozinha",
+   "sub": "Panelas & formas",
+   "img": "img-data/ml-forma-pudim-silicone.b64"
   }
  ]
 };
