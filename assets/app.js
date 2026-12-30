@@ -10,6 +10,20 @@
    ===================================================================== */
 (function () {
   "use strict";
+
+  /* ---------- Fonte web auto-hospedada (Inter 400/600/800) ----------
+     Os woff2 viajam como .b64 (mesmo padrão das fotos: o repositório
+     só aceita texto) e são registrados via FontFace quando chegam —
+     a página renderiza na hora com a fonte do sistema e troca sozinha. */
+  if ("FontFace" in window && document.fonts && window.fetch) {
+    [[400, "assets/fonts/inter-400.woff2.b64"], [600, "assets/fonts/inter-600.woff2.b64"], [800, "assets/fonts/inter-800.woff2.b64"]].forEach(function (f) {
+      fetch(f[1]).then(function (r) { return r.text(); }).then(function (t) {
+        var face = new FontFace("Inter", "url(data:font/woff2;base64," + t.replace(/\s+/g, "") + ")", { weight: String(f[0]), style: "normal" });
+        return face.load();
+      }).then(function (loaded) { document.fonts.add(loaded); }).catch(function () {});
+    });
+  }
+
   var C = window.CATALOG;
   var PRODUCTS = C.products || [];
   var PUBLISHED = PRODUCTS.filter(function (p) { return p.links && p.links.length > 0 && p.img && p.tags && String(p.tags).trim(); });
@@ -50,39 +64,53 @@
       if (imgIO) imgIO.observe(img); else loadB64(img);
     });
   }
+  var BAG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>';
   function imgHTML(p) {
     if (!p.img) {
-      return '<div class="noimg"><span class="emoji">' + (p.emoji || "🛍️") + '</span><span class="soon">Foto oficial em breve</span></div>';
+      return '<div class="noimg">' + BAG_SVG + '<span class="soon">Foto oficial em breve</span></div>';
     }
     if (/^https?:/.test(p.img)) {
       return '<img loading="lazy" decoding="async" src="' + p.img + '" alt="' + esc(p.name) + '" onload="this.classList.add(\'ld\')" onerror="this.classList.add(\'ld\')">';
     }
     return '<img loading="lazy" decoding="async" data-b64="' + p.img + '" alt="' + esc(p.name) + '" onload="this.classList.add(\'ld\')" onerror="this.classList.add(\'ld\')">';
   }
-  function tileImgHTML(c) {
-    if (!c.tile) return '<span class="rtile">' + c.emoji + '</span>';
-    if (/^https?:/.test(c.tile)) return '<img loading="lazy" decoding="async" src="' + c.tile + '" alt="Achadinhos de ' + c.name + '" onload="this.classList.add(\'ld\')">';
-    return '<img loading="lazy" decoding="async" data-b64="' + c.tile + '" alt="Achadinhos de ' + c.name + '" onload="this.classList.add(\'ld\')">';
+  function tileImgHTML(c, fallbackImg) {
+    var ref = c.tile || fallbackImg;
+    if (!ref) return '<span class="rtile">' + c.name + '</span>';
+    if (/^https?:/.test(ref)) return '<img loading="lazy" decoding="async" src="' + ref + '" alt="Achadinhos de ' + c.name + '" onload="this.classList.add(\'ld\')">';
+    return '<img loading="lazy" decoding="async" data-b64="' + ref + '" alt="Achadinhos de ' + c.name + '" onload="this.classList.add(\'ld\')">';
   }
 
   /* ---------- Card ---------- */
   function badgeHTML(p) {
     if (!p.badge) return "";
-    return '<span class="badge' + (p.badge === "Em alta" ? " hot" : "") + '">' + (p.badge === "Em alta" ? "🔥 " : "") + p.badge + '</span>';
+    return '<span class="badge">' + p.badge + '</span>';
   }
+  /* Botão único na cor da loja; o parceiro entra escrito no texto.
+     Com 2+ parceiros, o primeiro é o botão e os demais viram link de texto. */
   function btnHTML(l) {
-    var cls = l.plat === "Mercado Livre" ? "btn-meli" : "btn-shopee";
-    return '<a class="btn ' + cls + '" href="' + l.url + '" target="_blank" rel="nofollow sponsored noopener">Ver na ' + l.plat + '</a>';
+    return '<a class="btn" href="' + l.url + '" target="_blank" rel="nofollow sponsored noopener">Ver na ' + l.plat + '</a>';
+  }
+  function altHTML(l) {
+    return '<a class="btn-alt" href="' + l.url + '" target="_blank" rel="nofollow sponsored noopener">Ver também na ' + l.plat + '</a>';
+  }
+  function linksHTML(p) {
+    return p.links.map(function (l, i) { return i === 0 ? btnHTML(l) : altHTML(l); }).join("");
+  }
+  /* Parcela só aparece se o campo `installments` existir no catálogo
+     (valor conferido no anúncio) — nunca é calculada nem inventada. */
+  function priceHTML(p) {
+    if (!p.price) return "";
+    var inst = p.installments ? ' <span class="inst">· ' + p.installments + '</span>' : "";
+    return '<div class="price">' + p.price + inst + '<small>conferido no anúncio</small></div>';
   }
   function numHTML(p) {
     return p.num ? '<span class="num-badge">Nº ' + p.num + '</span>' : "";
   }
   function cardHTML(p, anchor) {
     var proof = p.proof ? '<div class="proof">' + p.proof + '</div>' : "";
-    var price = p.price ? '<div class="price">' + p.price + ' <small>conferido no anúncio</small></div>' : "";
-    var btns = p.links.map(btnHTML).join("");
     return '<article class="card"' + (anchor && p.num ? ' id="produto-' + p.num + '"' : "") + '><div class="imgwrap">' + imgHTML(p) + badgeHTML(p) + numHTML(p) + '</div>' +
-      '<div class="body"><div class="brand">' + p.brand + '</div><h3>' + p.title + '</h3><p class="benefit">' + p.benefit + '</p>' + proof + price + btns + '</div></article>';
+      '<div class="body"><div class="brand">' + p.brand + '</div><h3>' + p.title + '</h3><p class="benefit">' + p.benefit + '</p>' + proof + priceHTML(p) + linksHTML(p) + '</div></article>';
   }
 
   /* ---------- Logo ---------- */
@@ -101,18 +129,28 @@
   fillGrid('[data-grid="trending"]', (C.trending || []).map(byId));
   fillGrid('[data-grid="favorites"]', (C.favorites || []).map(byId));
 
-  /* Tiles de categoria com contagem (as 10 categorias-mãe) */
+  /* Tiles de categoria com contagem — quem decide é o ESTOQUE, não a flag:
+     categoria com produto publicado ganha tile (mesmo se a flag `future`
+     estiver desatualizada no catálogo); categoria vazia NÃO vira tile
+     (prateleira vazia denuncia loja inacabada) e entra como uma linha
+     discreta de texto embaixo da grade. Sem foto própria de tile, usa a
+     foto do primeiro produto da categoria. */
   var tiles = document.getElementById("roomTiles");
   tiles.innerHTML = C.categories.map(function (c) {
-    var n = PUBLISHED.filter(function (p) { return p.cat === c.id; }).length;
-    if (c.future || n === 0) {
-      return '<button class="room future" type="button" data-room="' + c.id + '"><span class="rtile">' + c.emoji + '</span>' +
-        '<span class="rbody" style="display:block"><span class="rname">' + c.name + '</span><br><span class="rcount">Em breve — novidades a caminho →</span></span></button>';
-    }
-    return '<button class="room" type="button" data-room="' + c.id + '">' + tileImgHTML(c) +
+    var items = PUBLISHED.filter(function (p) { return p.cat === c.id; });
+    if (!items.length) return "";
+    var n = items.length;
+    return '<button class="room" type="button" data-room="' + c.id + '">' + tileImgHTML(c, items[0].img) +
       '<span class="rbody" style="display:block"><span class="rname">' + c.name + '</span><br><span class="rcount">' + n + (n === 1 ? ' achadinho' : ' achadinhos') + ' no ar →</span></span></button>';
   }).join("");
   watchImgs(tiles);
+  var soonLine = document.getElementById("soonLine");
+  if (soonLine) {
+    var soonCats = C.categories.filter(function (c) {
+      return !PUBLISHED.some(function (p) { return p.cat === c.id; });
+    }).map(function (c) { return c.name; });
+    if (soonCats.length) soonLine.textContent = "Em breve: " + soonCats.join(" · ") + " — novidades a caminho.";
+  }
 
   /* Seções por categoria na home (primeiros produtos + botão "ver todos") */
   var roomWrap = document.getElementById("roomSections");
@@ -140,7 +178,7 @@
       : '<img loading="lazy" decoding="async" data-b64="' + p.img + '" alt="' + esc(p.name) + '" onload="this.classList.add(\'ld\')">';
     return '<a class="semana-item" href="#produto-' + p.num + '" data-goto="' + p.num + '">' + img +
       '<span class="s-title">' + p.title + '</span>' +
-      '<span class="s-meta">🎬 Produto nº ' + p.num + ' da loja</span>' +
+      '<span class="s-meta">Produto nº ' + p.num + ' da loja</span>' +
       '<span class="s-price">' + p.price + '</span></a>';
   }).join("");
   watchImgs(semanaRow);
@@ -152,8 +190,16 @@
   });
 
   /* ---------- Modo editorial × modo resultados ---------- */
-  var editorial = ["semana", "em-alta", "favoritos", "categorias", "como", "faq"].map(function (id) { return document.getElementById(id); });
+  var editorial = ["semana", "em-alta", "favoritos", "categorias", "como", "parceiro", "faq", "institucional"].map(function (id) { return document.getElementById(id); });
   var roomSectionsEl = document.getElementById("roomSections");
+  var pviewSec = document.getElementById("pview");
+  var pvBody = document.getElementById("pvBody");
+  var stickyCta = document.getElementById("stickyCta");
+  function hidePview() {
+    pviewSec.classList.add("hidden");
+    stickyCta.classList.add("hidden");
+    document.body.classList.remove("has-sticky");
+  }
   var resultsSec = document.getElementById("results");
   var resultsGrid = document.getElementById("resultsGrid");
   var resultsTitle = document.getElementById("resultsTitle");
@@ -163,6 +209,7 @@
   var currentResults = [], shownResults = 0;
 
   function showEditorial() {
+    hidePview();
     editorial.forEach(function (el) { el.classList.remove("hidden"); });
     roomSectionsEl.classList.remove("hidden");
     resultsSec.classList.add("hidden");
@@ -178,12 +225,13 @@
     resultsMore.classList.toggle("hidden", shownResults >= currentResults.length);
   }
   function showResults(title, list) {
+    hidePview();
     editorial.forEach(function (el) { el.classList.add("hidden"); });
     roomSectionsEl.classList.add("hidden");
     resultsSec.classList.remove("hidden");
     resultsTitle.textContent = title;
     currentResults = list; shownResults = 0;
-    resultsGrid.innerHTML = list.length ? "" : '<p class="cat-sub">Nenhum achadinho nessa categoria ainda — estamos adicionando toda semana. 👀</p>';
+    resultsGrid.innerHTML = list.length ? "" : '<p class="cat-sub">Nenhum achadinho nessa categoria ainda — estamos adicionando toda semana.</p>';
     addResultBatch();
     resultsCount.textContent = list.length + (list.length === 1 ? " achadinho" : " achadinhos");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -233,21 +281,61 @@
     showResults(sub ? c.name + " · " + sub : c.name, filterProducts(catId, sub));
     if (keepScroll) window.scrollTo({ top: 0, behavior: "smooth" });
   }
+  /* ---------- Visão do produto: página do produto + barra de CTA fixa ----------
+     A ficha técnica (specs) só aparece se o produto tiver o campo `specs`
+     no catálogo (lista de textos ou objeto campo→valor, sempre com dados
+     reais do anúncio) — hoje nenhum produto tem, então a seção não renderiza. */
+  function specsHTML(p) {
+    if (!p.specs) return "";
+    if (Object.prototype.toString.call(p.specs) === "[object Array]") {
+      if (!p.specs.length) return "";
+      return '<div class="pv-specs"><h3>Ficha técnica</h3><ul>' + p.specs.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ul></div>";
+    }
+    var keys = Object.keys(p.specs);
+    if (!keys.length) return "";
+    return '<div class="pv-specs"><h3>Ficha técnica</h3><dl>' + keys.map(function (k) {
+      return '<div class="spec-row"><dt>' + k + "</dt><dd>" + p.specs[k] + "</dd></div>";
+    }).join("") + "</dl></div>";
+  }
+  function pviewHTML(p) {
+    var seals = '<div class="pv-seals">' + (p.num ? '<span class="pv-num">Produto nº ' + p.num + "</span>" : "") +
+      (p.badge ? '<span class="pv-badge">' + p.badge + "</span>" : "") + "</div>";
+    var proof = p.proof ? '<div class="proof">' + p.proof + "</div>" : "";
+    return '<div class="pv-wrap"><div class="pv-media imgwrap">' + imgHTML(p) + '</div>' +
+      '<div class="pv-info">' + seals + '<div class="brand">' + p.brand + '</div><h2>' + p.name + "</h2>" + proof +
+      '<p class="benefit">' + p.benefit + "</p>" + priceHTML(p) + specsHTML(p) +
+      '<div class="pv-actions">' + linksHTML(p) + "</div>" +
+      '<p class="pv-note">Preço e estoque conferidos no anúncio. Frete, prazo, troca e devolução são definidos pela loja parceira no checkout.</p></div></div>';
+  }
+  function stickyHTML(p) {
+    var l = p.links[0];
+    return '<div class="sc-info">' + (p.price ? '<span class="sc-price">' + p.price + "</span>" : "") +
+      (p.proof ? '<span class="sc-proof">' + p.proof + "</span>" : "") + "</div>" +
+      '<a class="btn" href="' + l.url + '" target="_blank" rel="nofollow sponsored noopener">Ver na ' + l.plat + "</a>";
+  }
   function openProduct(num) {
     var p = byNum(num);
     chipsEl.querySelectorAll("button").forEach(function (b) { b.classList.remove("active"); });
     subchipsEl.classList.add("hidden");
-    showResults("Produto nº " + num + " da loja", p ? [p] : []);
-    if (p) {
-      var card = resultsGrid.querySelector(".card");
-      if (card) {
-        card.id = "produto-" + num;
-        setTimeout(function () { card.classList.add("flash"); }, 60);
-        setTimeout(function () { card.classList.remove("flash"); }, 3000);
-      }
-      try { history.replaceState(null, "", "#produto-" + num); } catch (e) {}
-    }
+    if (!p) { showResults("Produto nº " + num + " da loja", []); return; }
+    editorial.forEach(function (el) { el.classList.add("hidden"); });
+    roomSectionsEl.classList.add("hidden");
+    resultsSec.classList.add("hidden");
+    pvBody.innerHTML = pviewHTML(p);
+    watchImgs(pvBody);
+    pviewSec.classList.remove("hidden");
+    stickyCta.innerHTML = stickyHTML(p);
+    stickyCta.classList.remove("hidden");
+    document.body.classList.add("has-sticky");
+    try { history.replaceState(null, "", "#produto-" + num); } catch (e) {}
+    setTimeout(function () { pviewSec.scrollIntoView({ behavior: "smooth", block: "start" }); }, 40);
   }
+  document.getElementById("pvBack").addEventListener("click", function () {
+    showEditorial();
+    setActiveChip(0);
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
   function searchProducts(q) {
     q = String(q || "").trim().toLowerCase();
     if (!q) return null;
@@ -266,7 +354,7 @@
 
   /* ---------- Chips ---------- */
   var chipsEl = document.getElementById("chips");
-  var chipDefs = [{ label: "Todos", mode: "all" }, { label: "🔥 Em Alta", mode: "anchor", target: "em-alta" }, { label: "⭐ Favoritos", mode: "anchor", target: "favoritos" }]
+  var chipDefs = [{ label: "Todos", mode: "all" }, { label: "Em Alta", mode: "anchor", target: "em-alta" }, { label: "Favoritos", mode: "anchor", target: "favoritos" }]
     .concat(C.categories.map(function (c) { return { label: c.name, mode: "category", target: c.id }; }));
   chipsEl.innerHTML = chipDefs.map(function (d, i) {
     return '<button type="button" data-i="' + i + '"' + (i === 0 ? ' class="active"' : "") + ">" + d.label + "</button>";
@@ -333,7 +421,7 @@
   lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
   document.addEventListener("click", function (e) {
-    var wrap = e.target.closest(".card .imgwrap");
+    var wrap = e.target.closest(".imgwrap");
     if (!wrap) return;
     var img = wrap.querySelector("img");
     if (img && img.src) openLightbox(img);

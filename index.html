@@ -10,29 +10,29 @@
 <body>
 
 <!-- 1 · Barra de confiança -->
-<div class="trustbar">✓ Produtos conferidos um a um &nbsp;·&nbsp; ✓ Preço e estoque direto na loja parceira &nbsp;·&nbsp; ✓ Achadinhos novos toda semana</div>
+<div class="trustbar">Produtos conferidos um a um &nbsp;·&nbsp; Compra finalizada na loja parceira</div>
 
 <!-- 2 · Hero -->
 <header>
   <img class="logo" id="logoImg" alt="Logo da MaxxShop">
   <h1><span class="maxx">Maxx</span>Shop</h1>
   <p class="tagline">Achadinhos de casa que realmente funcionam</p>
-  <a class="cta" href="#favoritos">Ver os favoritos ↓</a>
-  <a class="cta cta-tg" href="https://t.me/maxxshopofertas" target="_blank" rel="noopener">✈️ Receba as ofertas no Telegram</a>
+  <a class="cta" href="#favoritos">Ver os favoritos</a>
+  <a class="cta-tg" href="https://t.me/maxxshopofertas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Receba as ofertas no Telegram</a>
 </header>
 
 <!-- 3 · Disclosure (visível antes de qualquer produto) -->
 <div class="disclosure">
   <div class="box">
     <span class="tag">#PUBLI</span>
-    <span>Esta página contém <strong>links de afiliado</strong>: comprando por eles, você paga o mesmo preço e a MaxxShop recebe uma pequena comissão da Shopee ou do Mercado Livre. É assim que a gente mantém os vídeos no ar. 💛</span>
+    <span>Esta página contém <strong>links de afiliado</strong>: comprando por eles, você paga o mesmo preço e a MaxxShop recebe uma pequena comissão da Shopee ou do Mercado Livre. É assim que a gente mantém os vídeos no ar.</span>
   </div>
 </div>
 
 <!-- 4 · Busca fixa + chips de categoria e subcategoria -->
 <div class="toolbar">
   <div class="inner">
-    <label class="search"><span aria-hidden="true">🔍</span><input id="search" type="search" placeholder="Buscar por nome ou nº do produto: ex. 7, frigideira, gaveta…" aria-label="Buscar produtos"></label>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><input id="search" type="search" placeholder="Buscar por nome ou nº do produto: ex. 7, frigideira, gaveta…" aria-label="Buscar produtos"></label>
     <div class="chips" id="chips" role="navigation" aria-label="Categorias"></div>
     <div class="chips subchips hidden" id="subchips" role="navigation" aria-label="Subcategorias"></div>
   </div>
@@ -41,54 +41,72 @@
 <main id="main">
   <!-- 5 · Vistos nos vídeos desta semana -->
   <section id="semana">
-    <h2>🎬 Vistos nos Vídeos Desta Semana</h2>
+    <h2>Vistos nos vídeos desta semana</h2>
     <p class="cat-sub">Apareceu no vídeo? Tá aqui: toque num item pra ir direto ao produto — ou busque pelo número (ex.: "nº 7").</p>
     <div class="semana-row" id="semanaRow"></div>
   </section>
 
   <!-- 6 · Em alta -->
   <section id="em-alta">
-    <h2>🔥 Em Alta</h2>
+    <h2>Em alta</h2>
     <p class="cat-sub">Os achadinhos que mais chamaram atenção nos nossos vídeos e nas lojas parceiras.</p>
     <div class="grid" data-grid="trending"></div>
   </section>
 
   <!-- 6 · Favoritos -->
   <section id="favoritos">
-    <h2>⭐ Favoritos da MaxxShop</h2>
+    <h2>Favoritos da MaxxShop</h2>
     <p class="cat-sub">As escolhas que a gente compraria de novo sem pensar duas vezes.</p>
     <div class="grid" data-grid="favorites"></div>
   </section>
 
   <!-- 7 · Comprar por categoria -->
   <section id="categorias">
-    <h2>🏠 Comprar por Categoria</h2>
+    <h2>Comprar por categoria</h2>
     <p class="cat-sub">Comece pelo canto da casa que mais te incomoda.</p>
     <div class="rooms" id="roomTiles"></div>
+    <p class="soon-line" id="soonLine"></p>
   </section>
   <div id="roomSections"></div>
 
   <!-- 8 · Como escolho -->
   <section id="como">
-    <h2>🧐 Como a Gente Escolhe</h2>
+    <h2>Como a gente escolhe</h2>
     <p class="cat-sub">Listar qualquer coisa não é selecionar. Cada achadinho aqui passou por três conferências:</p>
     <div class="howbox">
       <ul>
-        <li><strong>⭐ Nota e vendas reais</strong>Só entra produto bem avaliado (nota 4,7 ou mais) e com vendas comprovadas na loja parceira.</li>
-        <li><strong>🎥 Mostrado em vídeo</strong>Nossos principais achadinhos aparecem nos vídeos da MaxxShop com a foto oficial do produto exato do anúncio.</li>
-        <li><strong>🔗 Links conferidos</strong>Revisamos os links e trocamos qualquer produto esgotado ou que não mereça mais o lugar.</li>
+        <li><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Nota e vendas reais</strong>Só entra produto bem avaliado (nota 4,7 ou mais) e com vendas comprovadas na loja parceira.</li>
+        <li><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>Mostrado em vídeo</strong>Nossos principais achadinhos aparecem nos vídeos da MaxxShop com a foto oficial do produto exato do anúncio.</li>
+        <li><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Links conferidos</strong>Revisamos os links e trocamos qualquer produto esgotado ou que não mereça mais o lugar.</li>
       </ul>
     </div>
   </section>
 
-  <!-- 9 · FAQ -->
+  <!-- 9 · Compra no parceiro (confiança) -->
+  <section id="parceiro">
+    <h2>Sua compra é feita na loja parceira</h2>
+    <div class="howbox partnerbox">
+      <p><strong>Pagamento, entrega e troca acontecem na Shopee ou no Mercado Livre</strong> — plataformas onde você já tem conta, garantia e suporte. A MaxxShop seleciona e confere os produtos; quem vende, entrega e resolve qualquer troca ou devolução é a loja parceira, pelas regras dela. Você nunca paga nada aqui nesta página.</p>
+    </div>
+  </section>
+
+  <!-- 10 · FAQ -->
   <section id="faq">
-    <h2>❓ Perguntas Rápidas</h2>
+    <h2>Perguntas rápidas</h2>
     <p class="cat-sub">As quatro coisas que mais perguntam pra gente.</p>
     <details><summary>Onde eu compro de verdade?</summary><p>Na Shopee ou no Mercado Livre. Cada botão abre o produto na loja parceira, e você finaliza a compra com a sua própria conta — a gente nunca recebe seu pagamento aqui.</p></details>
     <details><summary>O preço daqui é o preço final?</summary><p>O preço mostrado foi o conferido no anúncio em dezembro de 2026. Preço e frete mudam toda hora: o valor que vale é o da página da Shopee/Mercado Livre quando você tocar no botão.</p></details>
     <details><summary>Vocês ganham dinheiro com esta página?</summary><p>Sim — os links são de afiliado (#publi). Comprando por eles, a MaxxShop recebe uma pequena comissão da loja parceira, sem custar nada a mais pra você.</p></details>
     <details><summary>E se o produto esgotar?</summary><p>Acontece com achadinho bom. A gente confere os links e substitui o produto esgotado pela alternativa mais próxima, conferida do mesmo jeito.</p></details>
+  </section>
+
+  <!-- 11 · Institucional -->
+  <section id="institucional">
+    <h2>Sobre a MaxxShop</h2>
+    <details><summary>Quem somos</summary><p>A MaxxShop é uma curadoria independente de produtos para casa — cozinha, organização, limpeza e utilidades — operada de Sorocaba/SP. A gente testa, confere avaliações e vendas reais e só publica o que compraria pra nossa própria casa. Os destaques aparecem nos vídeos do canal MaxxShop Ofertas.</p></details>
+    <details><summary>Como funciona a compra</summary><p>Esta página é uma vitrine: cada produto tem um botão que leva ao anúncio na Shopee ou no Mercado Livre. A compra, o pagamento e a entrega são feitos lá, com a sua conta, como em qualquer compra nessas plataformas. Os links são de afiliado (#publi): a MaxxShop pode receber uma comissão da loja parceira, sem custo extra pra você.</p></details>
+    <details><summary>Trocas e devoluções</summary><p>Troca, devolução e reembolso seguem a política da loja parceira onde a compra foi feita (Shopee ou Mercado Livre) — é lá que você abre a solicitação, com o pedido na sua conta. A MaxxShop não vende, não entrega e não recebe pagamentos, por isso não processa trocas diretamente.</p></details>
+    <details><summary>Privacidade</summary><p>Esta página não coleta dados pessoais, não pede cadastro e não processa pagamentos. Ao tocar num botão de compra, você passa a navegar na loja parceira, que tem a própria política de privacidade e de cookies.</p></details>
   </section>
 
   <!-- Resultados de busca/filtro (com paginação progressiva) -->
@@ -99,15 +117,27 @@
     <div id="resultsSentinel" aria-hidden="true"></div>
     <button class="loadmore hidden" id="resultsMore" type="button">Carregar mais achadinhos</button>
   </section>
+
+  <!-- Visão do produto (página do produto) -->
+  <section id="pview" class="hidden">
+    <button class="pv-back" id="pvBack" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Voltar para a loja</button>
+    <div id="pvBody"></div>
+  </section>
 </main>
 
-<!-- 10 · Rodapé -->
+<!-- 12 · Rodapé -->
 <footer>
   <img class="flogo" id="flogoImg" alt="">
+  <p class="ftag"><strong>MaxxShop</strong> — achadinhos de casa que realmente funcionam. Sorocaba/SP.</p>
+  <p class="fcontact">Fale com a loja: <a href="https://t.me/maxxshopofertas" target="_blank" rel="noopener">Telegram @maxxshopofertas</a> · <a href="https://www.instagram.com/maxxshopofertas" target="_blank" rel="noopener">Instagram @maxxshopofertas</a></p>
+  <p class="fchannels"><a href="https://www.youtube.com/@maxxshopofertas" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.tiktok.com/@adorabebesreborn" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/maxxshopofertas" target="_blank" rel="noopener">Instagram</a> · <a href="https://t.me/maxxshopofertas" target="_blank" rel="noopener">Telegram</a></p>
   <p><strong>Divulgação (#publi):</strong> a MaxxShop participa dos programas de afiliados da Shopee e do Mercado Livre. Comprando pelos links desta página, podemos receber uma comissão — sem nenhum custo extra pra você.</p>
   <p class="fine">Nossos vídeos usam apresentadores gerados por IA — as fotos dos produtos são as oficiais dos anúncios. Shopee e Mercado Livre são marcas de seus respectivos donos. As imagens dos produtos pertencem às lojas e marcas anunciantes.</p>
   <p class="fine">Links conferidos em: dezembro de 2026 · © 2026 MaxxShop — Achadinhos de casa que realmente funcionam.</p>
 </footer>
+
+<!-- Barra de compra fixa (visão do produto, mobile) -->
+<div class="sticky-cta hidden" id="stickyCta"></div>
 
 <!-- Zoom da foto -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto do produto ampliada">
